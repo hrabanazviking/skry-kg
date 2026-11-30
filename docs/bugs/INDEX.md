@@ -50,3 +50,9 @@ _None. Backlog is empty._
 Skry's design discipline held up well — the audit found no violations of
 its core iron laws (no precomputation, no storage, no generative LLM,
 read-only). The findings are around defensive hardening and honesty.
+
+---
+
+## Filed 2026-11-30 — cross-repo incident (Bifröst)
+
+- [0021-bifrost-graph-builder-watchdog-loop.md](0021-bifrost-graph-builder-watchdog-loop.md) — the graph-builder watchdog kill–respawn loop in the Bifröst viewer (ingest-viewer), filed here because this repo is part of the second brain the report covers. Canonical filing: ingest-viewer `docs/bugs/0021-graph-builder-watchdog-loop.md`. Status: RESOLVED 2026-11-30 (fix verified by full suite + a live full-corpus build).
