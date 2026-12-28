@@ -143,3 +143,15 @@ Default branch `main` at [`38223bbad46b`](https://github.com/hrabanazviking/skry
 4. tests/test_resilience.py test_bad_query_vectors_are_rejected: split malformed vectors and transport-response shape into named parametrized cases for precise regression diagnosis; check the test identifiers and exception category against fixtures.
 5. tests/test_resilience.py test_known_names_match_lowercase_and_unicode_without_partial_words: extend matcher fixtures to composed versus decomposed Unicode and adjacent punctuation, documenting normalization guarantees; compare synthetic names with equivalent spellings.
 6. pyproject.toml: add explicit pytest testpaths and a narrow optional warning policy so local and CI test discovery agree; compare collected fixture identifiers from the repository root and a temporary alternate launch directory.
+
+## 2026-12-28
+
+Default branch `main` at [`853e93e119e1`](https://github.com/hrabanazviking/skry-kg/tree/853e93e119e1b33263a445e77cd716fe7fcdbb36); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source modules and cumulative ideas reviewed statically..
+
+1. skry/core.py skry: validate top_chunks/top_entities/max_evidence_chunks as exact integers rather than range comparisons that accept bool/floats; test invalid numeric shapes before any client creation.
+2. skry/core.py skry: move DB connect-timeout environment parsing into a bounded configuration check with a field-specific diagnostic before constructing database connection; test fictional empty, malformed and positive values.
+3. skry/core.py skry: preserve the documented first-seen open-vocabulary surface label separately rather than recovering with key.title() (which changes acronym spelling); test synthetic acronyms and case variants, keeping canonical key behavior.
+
+Limitations: Proposal only; no tests executed or code changes. No padding; historical overlap checks applied.
