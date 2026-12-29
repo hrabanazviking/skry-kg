@@ -155,3 +155,18 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 3. skry/core.py skry: preserve the documented first-seen open-vocabulary surface label separately rather than recovering with key.title() (which changes acronym spelling); test synthetic acronyms and case variants, keeping canonical key behavior.
 
 Limitations: Proposal only; no tests executed or code changes. No padding; historical overlap checks applied.
+
+## 2026-12-29
+
+Default branch `main` at [`d46dd4ca789c`](https://github.com/hrabanazviking/skry-kg/tree/d46dd4ca789c023a848e122c5813e1cdc91d6eb7); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: skry/core.py and skry/cli.py.
+
+1. skry/core.py _known_vocab: scope table existence checks to the actual configured visible schema/search path rather than every information_schema table named skein_entities; test fake schemas with one inaccessible and one current table.
+2. skry/core.py _vocab_candidates: handle Unicode case-insensitive regex matches whose normalized key is not present without aborting the whole query, reconciling regex matching and key normalization rules; compare synthetic dotted-I and ordinary case matches.
+3. skry/core.py extract_candidates: use an ordered set for merging non-Latin candidates into the Latin pass, avoiding repeated membership scans while preserving order; use a repeated fictional bilingual text and compare candidate list and scaling.
+4. skry/core.py _embed_one: validate embedding component types before NumPy coerces booleans or numeric strings into floats; compare synthetic provider response fixtures with boolean, string and valid numeric vectors.
+5. skry/core.py skry: handle null or nonstring chunk text explicitly with a skipped-row reason instead of letting regex fail after retrieval, preserving valid independent evidence; test fake mixed rows and ordinary text without database.
+6. skry/core.py retrieve_chunks: return a named actual searched corpus snapshot or query-level transaction receipt if the existing vector store can supply one, so callers can distinguish reruns after new ingestion; use a fake read snapshot and two synthetic generations.
+
+Limitations: Static proposal-only; no execution or changes. Limited to inspected source and compared cumulative ledger; no padding.
