@@ -170,3 +170,35 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: skry/core.py 
 6. skry/core.py retrieve_chunks: return a named actual searched corpus snapshot or query-level transaction receipt if the existing vector store can supply one, so callers can distinguish reruns after new ingestion; use a fake read snapshot and two synthetic generations.
 
 Limitations: Static proposal-only; no execution or changes. Limited to inspected source and compared cumulative ledger; no padding.
+
+
+## 2026-12-30
+
+Default branch `main` at [`955396694578`](https://github.com/hrabanazviking/skry-kg/tree/955396694578dfbfbe168707e5f15a651e1f51bd); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source sampling at verified default commit: skry/core.py, skry/cli.py. Cumulative SAGA_IDEAS.md read and compared, including prior dated sections. No execution or exhaustive audit.
+
+1. **skry/core.py _normalize** — Add an explicit versioned normalization receipt in query result to distinguish future normalization changes
+   - Payoff: Comparability across query versions
+   - Check: Two normalizer versions, same corpus fixture
+2. **skry/core.py _vocab_pattern** — Bound compiled pattern size and use chunked matching with deterministic longest-first match semantics for huge vocabularies
+   - Payoff: Avoid unexpectedly expensive compilation
+   - Check: Synthetic large vocabulary and overlaps
+3. **skry/core.py extract_candidates** — Measure lexical script-specific minimum lengths rather than one character threshold for all scripts, opt-in only
+   - Payoff: Retain short valid CJK names without increasing Latin noise
+   - Check: Mixed CJK/Latin known fixture
+4. **skry/core.py _embed_one** — Report provider model identifier mismatch if response exposes model metadata
+   - Payoff: Prevents silently mixing query and index model
+   - Check: Fake expected and different model identifiers
+5. **skry/core.py skry** — Reject non-string query at public API boundary rather than let strip raise attribute error
+   - Payoff: Clear typed validation
+   - Check: Integer, list, whitespace and proper string
+6. **skry/core.py skry** — Expose evidence truncation separately for each entity as count of eligible vs emitted chunks
+   - Payoff: Explain incomplete supporting evidence
+   - Check: Entity in five chunks with output cap two
+7. **skry/cli.py _render** — Offer machine-readable JSON alongside rich output with stable field names
+   - Payoff: Easy reproducible integration
+   - Check: CLI fixture parses JSON and matches underlying result
+
+Coverage note: Only 7 distinct evidence-grounded proposals; no padding.
+
