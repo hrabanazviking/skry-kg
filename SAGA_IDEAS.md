@@ -202,3 +202,34 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
 
 Coverage note: Only 7 distinct evidence-grounded proposals; no padding.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`489df5cc00db`](https://github.com/hrabanazviking/skry-kg/tree/489df5cc00dbca1acb5d226bc598cfcc3d27bab4); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **skry/core.py retrieve_chunks** — Use a stable secondary ID ordering for exact cosine-distance ties, evaluating impact on pgvector query plan before adoption.
+   - Payoff: Makes identical corpus results reproducible at K boundary.
+   - Check: Stub equal-similarity rows in different order and run isolated query-plan/ordering fixture.
+2. **skry/core.py skry** — Track exact unrounded similarity score internally for ranking, round only output fields.
+   - Payoff: Avoids rank changes when very close scores collapse to same display precision.
+   - Check: Construct two candidate scores sharing rounded value and verify full-precision order.
+3. **skry/core.py extract_candidates** — Cache casefolded static stop-word set at module import rather than rebuilding per chunk.
+   - Payoff: Reduces repeated allocation for open-vocabulary query scan.
+   - Check: Compare exact output and count stop-word compilation calls across fixture chunks.
+4. **skry/core.py skry** — Expose retrieved versus eligible-to-aggregate chunk counts before evidence truncation.
+   - Payoff: Explains why a nonempty vector result can yield little usable evidence.
+   - Check: Use fake mixed finite/nonfinite similarity rows and compare counters.
+5. **skry/core.py skry** — Require positive integer min_name_len before text scanning, with explicit upper bound policy.
+   - Payoff: Consistent validation for all public numeric controls.
+   - Check: Use bool, negative, zero, and valid threshold fixtures.
+6. **skry/cli.py _render** — Use plain text rendering for result query and entity labels so markup-like characters are displayed literally.
+   - Payoff: Prevents surprising display corruption in normal mixed-symbol queries.
+   - Check: Render fake labels containing brackets and verify literal string appearance.
+7. **skry/cli.py _env** — Treat required-but-empty environment values as missing with a field-specific message.
+   - Payoff: Avoids obscure connection or provider errors late in execution.
+   - Check: Test unset, empty and synthetic nonempty environment entries.
+
+Coverage note: 7 qualifying public proposals; bounded sample, no code changes or tests executed.
