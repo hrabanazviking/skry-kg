@@ -233,3 +233,40 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Test unset, empty and synthetic nonempty environment entries.
 
 Coverage note: 7 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`330e2259b5a1`](https://github.com/hrabanazviking/skry-kg/tree/330e2259b5a1454a6d2eba0ddd44cb529696b3b7); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **skry/core.py skry** — Deduplicate normalized candidate keys: Deduplicate at normalized-key level per chunk rather than names before normalization.
+   - Payoff: Prevents inconsistent mention counts across equivalent surface spellings.
+   - Check: One synthetic chunk containing two differently cased spellings of same name..
+2. **skry/core.py skry** — Separate global evidence validity metadata: Label returned global IDs by eligibility or provide optional eligible-only list, without changing legacy retrieval-order IDs.
+   - Payoff: Explain why an ID may not contribute to entity scoring.
+   - Check: Fixture rows with one nonfinite similarity..
+3. **skry/cli.py _render** — Add legend for evidence display cap: Indicate table shows at most three evidence references per entity while returned result may retain more.
+   - Payoff: Avoid interpreting display cap as retrieval limit.
+   - Check: Mock result with five reference IDs..
+4. **skry/core.py skry** — Expose selected entity count before top cutoff: Report number of candidates ranked independently from returned rows.
+   - Payoff: Useful for tuning top_entities.
+   - Check: Fake ten ranked entities with output cap three..
+5. **tests/test_resilience.py test_valid_embedding_is_preserved** — Test provider request contract: Assert model name and input text in mock request as well as shape of successful vector.
+   - Payoff: Confirms embedding request and response align.
+   - Check: Two fictional model names and prompt fixtures..
+6. **tests/test_invariants.py test_max_evidence_chunks_validated** — Add network-free boundary tests: Check both documented valid ends with fake provider/retrieval rather than only invalid limits.
+   - Payoff: Preserve intended ceiling without contacting services.
+   - Check: Fake one and 500 evidence chunk limits..
+7. **tests/test_invariants.py test_normalize_collapses_and_lowers** — Add normalization idempotence property: Assert canonicalizing an already normalized synthetic string preserves identity.
+   - Payoff: Detect drift in repeated normalization.
+   - Check: Fixture whitespace, non-ASCII letters and punctuation..
+8. **tests/test_resilience.py test_empty_vocabulary_uses_open_mode** — Pair fallback and restricted fixtures: Demonstrate identical text when vocabulary empty, absent and deliberately populated with one known name.
+   - Payoff: Separates permissive open mode from restricted mode.
+   - Check: Fictitious names and three vocabulary modes..
+9. **tests/test_invariants.py test_extract_candidates_vocab_mode_only_returns_known** — Test overlapping canonical names: Add fixture whose shorter known name also forms prefix of longer known compound, assert documented matching order.
+   - Payoff: Protects deterministic entity mention semantics.
+   - Check: Toy known short and longer aliases..
+
+Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
